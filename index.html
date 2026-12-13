@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Nusantara Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>
+// Layar diagnosa: kalau ada error, tampilkan tulisannya (bukan halaman putih).
+(function () {
+  function show(msg) {
+    var d = document.getElementById('diag')
+    if (!d) { d = document.createElement('pre'); d.id = 'diag'; (document.body || document.documentElement).appendChild(d) }
+    d.style.cssText = 'position:fixed;inset:0;margin:0;padding:16px;background:#fff;color:#b00020;font:14px/1.4 monospace;white-space:pre-wrap;z-index:99999;overflow:auto'
+    d.textContent = 'Terjadi error. Salin atau screenshot tulisan ini dan kirim ke Claude:\n\n' + msg
+  }
+  window.addEventListener('error', function (e) { show((e.message || 'Error') + (e.filename ? '\n' + e.filename + ':' + e.lineno : '')) })
+  window.addEventListener('unhandledrejection', function (e) { show(String((e.reason && (e.reason.stack || e.reason.message)) || e.reason)) })
+  setTimeout(function () {
+    var r = document.getElementById('root')
+    if (r && r.childElementCount === 0 && !document.getElementById('diag')) {
+      show('Halaman belum termuat.\n1) Pastikan terminal VS Code masih menjalankan "npm run dev:all".\n2) Buka alamat "Local:" yang tampil di terminal.\n3) Lihat apakah ada tulisan merah di terminal, lalu kirim ke Claude.')
+    }
+  }, 5000)
+})()
+</script>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

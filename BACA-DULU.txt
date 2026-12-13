@@ -1,0 +1,40 @@
+CARA PASANG
+1) Ekstrak zip ini LANGSUNG di folder proyek (folder yang berisi package.json). Pilih "Replace/Timpa".
+2) Isi zip:
+   index.html, src/main.tsx               (layar error: kalau ada masalah, tulisannya tampil di halaman)
+   src/Login.tsx, src/App.tsx, src/hud-extra.css
+   src/MabarScreen.tsx, src/mabarApi.ts   (tampilan dan klien mabar)
+   server/mabar.ts                        (server mabar)
+   src/BubbleBlast.tsx                    (Bubble Pop: bom, kombo, suara)
+   src/phrases.ts                         (SEMUA kalimat Pandu ada di sini)
+   src/voice.ts                           (pemutar suara: rekaman anak, cadangan suara browser)
+   scripts/buat-suara.ts                  (pembuat rekaman suara anak laki-laki)
+   vite.config.ts, package.json
+3) Hapus file lama kalau ada di folder src/: Mabar.tsx dan mabar.ts
+4) Hentikan server (Ctrl+C), jalankan: npm run dev:all, lalu buka alamat "Local:" dan tekan Ctrl+Shift+R.
+
+SUARA ANAK LAKI-LAKI (natural, bukan suara robot)
+Suara bawaan browser tidak bisa jadi suara anak. Supaya natural, game memutar rekaman mp3.
+Rekaman dibuat SEKALI lewat ElevenLabs, lalu disimpan di public/suara dan ikut aplikasi
+(jadi saat bermain tidak memakai internet atau kuota lagi).
+
+a) Daftar di elevenlabs.io dan buat API key (Settings > API Keys).
+b) Pilih suara: menu Voices > Voice Library. Filter: Gender = Male, Age = Young (anak/remaja),
+   Language = Indonesian. Dengarkan contohnya, pilih yang paling mirip anak laki-laki,
+   klik "Add to My Voices", lalu salin Voice ID-nya.
+   Cek aturan lisensi suara dan paket akunmu (paket gratis ada batasan pemakaian komersial).
+c) Buka file .env di proyek (UTF-8), tambahkan dua baris:
+     ELEVEN_API_KEY=isi_api_key_kamu
+     ELEVEN_VOICE_ID=isi_voice_id_kamu
+d) Cek dulu jumlah kuota yang akan dipakai (tidak memakai kuota):
+     npm run suara -- --hitung
+   (sekitar 134 kalimat, 10 ribu karakter, hanya sekali)
+e) Buat rekamannya:
+     npm run suara
+   Kalau terhenti di tengah (kuota habis dll), jalankan lagi: yang sudah jadi dilewati.
+f) Muat ulang game. Kalau rekaman terbaca, tombol "GANTI SUARA" menghilang dan Pandu berbicara
+   dengan suara rekaman. Kalimat yang belum punya rekaman tetap dibacakan suara browser.
+
+Mengubah kalimat: edit src/phrases.ts lalu jalankan npm run suara lagi (hanya kalimat baru yang dibuat).
+Mau pakai suara anak sungguhan? Rekam kalimat-kalimatnya sendiri, taruh mp3 di public/suara,
+dan isi public/suara/manifest.json dengan pasangan  "teks kalimat": "namafile.mp3".

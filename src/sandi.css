@@ -1,0 +1,58 @@
+/* Gaya khusus mini-game Sandi Nusantara */
+.sn-wrap {
+  height: 100%;
+  overflow-y: auto;
+  padding: max(10px, env(safe-area-inset-top)) 14px 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+}
+.sn-topbar { width: 100%; max-width: 720px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.sn-quit { padding: 4px 10px; font-size: 16px; color: var(--ink); }
+.sn-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sn-chip { background: var(--ink); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25); }
+.sn-chip.mode { background: #0f8a6e; }
+.sn-chip.time { background: #e0523a; }
+.sn-card { width: 100%; max-width: 720px; background: #fffaf0; color: #10304f; border-radius: 26px 10px 26px 10px; padding: 18px; box-shadow: 0 7px 0 rgba(16, 48, 79, 0.2); display: flex; flex-direction: column; gap: 12px; }
+.sn-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sn-badge { background: #e6f4f1; color: #0f6e58; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.sn-badge.type { background: #eef2ff; color: #3b4cca; }
+.sn-key-toggle { margin-left: auto; font: inherit; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; border: 2px solid #10304f; background: #fff; color: #10304f; cursor: pointer; }
+.sn-story { background: #fff3c4; border-left: 5px solid #e09f1f; border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 1.45; }
+.sn-cipher-board { text-align: center; }
+.sn-label { font-size: 13px; font-weight: 700; color: #486178; margin-bottom: 8px; }
+.sn-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.sn-slot { width: 58px; height: 74px; border-radius: 14px; background: #fff; border: 2px solid #c5d5e6; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 0 #c5d5e6; }
+.sn-slot .sn-code { font-size: 14px; font-weight: 800; color: #5b728a; border-bottom: 1px dashed #d3dfec; width: 70%; padding-bottom: 2px; }
+.sn-slot .sn-plain { font-size: 24px; font-weight: 800; color: #10304f; line-height: 1.2; }
+.sn-slot.filled { border-color: #2f86e0; background: #f0f7ff; }
+.sn-slot.ok { border-color: #28a745; background: #e8f8ed; box-shadow: 0 4px 0 #28a745; }
+.sn-slot.bad { border-color: #e0523a; background: #fdecea; box-shadow: 0 4px 0 #e0523a; }
+.sn-solved-box { background: #e8f8ed; border: 2px solid #28a745; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.sn-solved-box p { margin: 0; font-size: 14px; }
+.sn-key-table { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; background: #f2f6fb; padding: 8px; border-radius: 12px; border: 1px solid #d5e2f0; }
+.sn-key-cell { background: #fff; border-radius: 8px; padding: 4px 2px; text-align: center; display: flex; flex-direction: column; font-size: 11px; border: 1px solid #e2ebf5; }
+.sn-key-cell span { color: #5d738a; font-weight: 700; }
+.sn-key-cell b { color: #10304f; font-size: 13px; }
+.sn-keyboard { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.sn-kb-row { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
+.sn-key-btn { font: inherit; font-weight: 800; font-size: 15px; min-width: 34px; height: 40px; padding: 0 8px; border-radius: 10px; border: 0; background: #10304f; color: #fff; box-shadow: 0 3px 0 #07192b; cursor: pointer; }
+.sn-key-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #07192b; }
+.sn-key-btn.back { background: #e0523a; box-shadow: 0 3px 0 #96301f; }
+.sn-summary { margin-top: 20px; text-align: center; }
+@media (max-width: 600px) {
+  .sn-key-table { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .sn-slot { width: 48px; height: 64px; }
+  .sn-key-btn { min-width: 28px; height: 36px; font-size: 14px; }
+}
+
+@keyframes snFlip { from { opacity: 0; transform: rotateX(-25deg) translateY(8px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
+@keyframes snPop { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.sn-card { animation: snFlip 0.32s ease-out; }
+.sn-slot { transition: transform 0.15s, border-color 0.2s, background 0.2s; }
+.sn-slot.filled { animation: snPop 0.2s ease-out; }
+.sn-key-btn { transition: transform 0.1s, background 0.15s; }
+.sn-key-btn:hover { transform: translateY(-2px); background: #1c4b78; }
+.sn-solved-box { animation: snFlip 0.28s ease-out; }

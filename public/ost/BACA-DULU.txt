@@ -1,0 +1,34 @@
+FOLDER MUSIK LATAR (OST) NUSANTARA QUEST
+=========================================
+Taruh file mp3 kamu di folder ini, lalu ganti namanya persis seperti di bawah.
+Nama file menentukan kapan musik diputar. File yang tidak ada = tidak ada musik
+(tidak error). Kamu boleh memakai sebagian saja.
+
+  peta.mp3          Musik peta, pilihan pulau/game, pilihan level, obrolan Pandu
+  game.mp3          Musik saat bermain, untuk SEMUA game yang tidak punya file sendiri
+
+Musik khusus satu game (menggantikan game.mp3 untuk game itu saja):
+
+  bubble.mp3        Bubble Pop
+  chef.mp3          Little Word Chef
+  runner.mp3        Runner
+  hoax.mp3          Hoax Hunter
+  sandi.mp3         Sandi Nusantara
+  misteri.mp3       Misteri Pesan
+  parlemen.mp3      Sidang Parlemen
+  sesatpikir.mp3    Pemburu Sesat Pikir
+  auditdata.mp3     Auditor Data
+  metodologi.mp3    Bedah Metodologi
+  sintesis.mp3      Sintesis Sumber
+  biasakademik.mp3  Detektif Bias Akademik
+
+Contoh paling sederhana (2 file saja):  peta.mp3  dan  game.mp3
+
+Catatan:
+- Huruf kecil semua, ekstensi harus .mp3
+- Disarankan 128 kbps dan di bawah 5 MB per file (supaya cepat dimuat lewat tunnel)
+- Musik diulang otomatis (loop), mengecil saat Pandu berbicara, dan bisa dimatikan
+  lewat tombol MUSIK di pojok atas
+- Gunakan musik bebas hak cipta (royalty-free) bila game dipublikasikan
+- Setelah menaruh file:  npm run build  lalu jalankan ulang server
+  (mode  npm run dev:all  tidak perlu build, cukup muat ulang halaman dengan Ctrl+Shift+R)

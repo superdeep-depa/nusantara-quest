@@ -1,0 +1,18 @@
+GAME: LARI KUIS (Pulau Huruf) - versi 3: KHUSUS LITERASI
+
+CARA PASANG
+1) Ekstrak zip ini LANGSUNG di folder proyek (folder yang berisi package.json). Pilih "Replace/Timpa".
+2) Jalankan ulang: npm run dev:all, lalu Ctrl+Shift+R di browser.
+3) Pulau Huruf > Lari Kuis > Petualangan Sendiri > pilih karakter > pilih level.
+
+ISI SOAL (literasi, setara kelas 3-6 SD; tanpa matematika/IPA/IPS)
+  Membaca pemahaman (bacaan pendek), cerita rakyat dan dongeng, pantun, peribahasa, ungkapan,
+  persamaan dan lawan kata, melengkapi kalimat, ejaan baku, tanda baca dan huruf kapital,
+  imbuhan, fakta atau opini, majas, jenis kata, singkatan, suku kata.
+  Level 1-5 = kelas 3, 6-10 = kelas 4, 11-15 = kelas 5, 16-20 = kelas 6.
+  Bacaan panjang membuat lari sedikit melambat supaya sempat dibaca.
+
+TAMBAH SOAL: src/runnerData.ts. Contoh bank: BACA, RAKYAT, PANTUN, TANDA, PERI, IDIOM, SINO, ANTO, KAL.
+  Bentuknya [pertanyaan, benar, salah1, salah2, kelas]. BACA punya satu kolom tambahan (bacaan di depan).
+
+FILE: QuizRunner.tsx, runnerData.ts, runner.css, dan perubahan kecil di registry.ts, data.ts, levels.ts, App.tsx.
